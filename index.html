@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rahul Ghaskata - Full Stack Developer</title>
+
+  <!--
+    - favicon
+  -->
+  <link rel="shortcut icon" href="./assets/images/logo.ico" type="image/x-icon">
+
+  <!--
+    - custom css link
+  -->
+  <link rel="stylesheet" href="./assets/css/style.css">
+
+  <!--
+    - google font link
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+  <!--
+    - #MAIN
+  -->
+
+  <main>
+
+    <!--
+      - #SIDEBAR
+    -->
+
+    <aside class="sidebar" data-sidebar>
+
+      <div class="sidebar-info">
+
+        <figure class="avatar-box">
+          <img src="./assets/images/my-avatar.png" alt="Rahul Ghaskata" width="80">
+        </figure>
+
+        <div class="info-content">
+          <h1 class="name" title="Rahul Ghaskata">Rahul Ghaskata</h1>
+
+          <p class="title">Full Stack Developer</p>
+        </div>
+
+        <button class="info_more-btn" data-sidebar-btn>
+          <span>Show Contacts</span>
+
+          <ion-icon name="chevron-down"></ion-icon>
+        </button>
+
+      </div>
+
+      <div class="sidebar-info_more">
+
+        <div class="separator"></div>
+
+        <ul class="contacts-list">
+
+          <li class="contact-item">
+
+            <div class="icon-box">
+              <ion-icon name="mail-outline"></ion-icon>
+            </div>
+
+            <div class="contact-info">
+              <p class="contact-title">Email</p>
+
+              <a href="mailto:rahulghaskata01@gmail.com" class="contact-link">rahulghaskata01@gmail.com</a>
+            </div>
+
+          </li>
+
+          <li class="contact-item">
+
+            <div class="icon-box">
+              <ion-icon name="phone-portrait-outline"></ion-icon>
+            </div>
+
+            <div class="contact-info">
+              <p class="contact-title">Phone</p>
+
+              <a href="tel:+919737661287" class="contact-link">+91 9737661287</a>
+            </div>
+
+          </li>
+
+          <li class="contact-item">
+
+            <div class="icon-box">
+              <ion-icon name="location-outline"></ion-icon>
+            </div>
+
+            <div class="contact-info">
+              <p class="contact-title">Location</p>
+
+              <address>Katargam, Surat, Gujarat, India - 395004</address>
+            </div>
+
+          </li>
+
+        </ul>
+
+        <div class="separator"></div>
+
+        <ul class="social-list">
+
+          <li class="social-item">
+            <a href="https://linkedin.com/in/rghaskata" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <ion-icon name="logo-linkedin"></ion-icon>
+            </a>
+          </li>
+
+          <li class="social-item">
+            <a href="https://github.com/rghaskata" class="social-link" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+              <ion-icon name="logo-github"></ion-icon>
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+
+    </aside>
+
+
+
+
+
+    <!--
+      - #main-content
+    -->
+
+    <div class="main-content">
+
+      <!--
+        - #NAVBAR
+      -->
+
+      <nav class="navbar">
+
+        <ul class="navbar-list">
+
+          <li class="navbar-item">
+            <button class="navbar-link  active" data-nav-link>About</button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link>Resume</button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link>Portfolio</button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link>Contact</button>
+          </li>
+
+        </ul>
+
+      </nav>
+
+
+
+
+
+      <!--
+        - #ABOUT
+      -->
+
+      <article class="about  active" data-page="about">
+
+        <header>
+          <h2 class="h2 article-title">About me</h2>
+        </header>
+
+        <section class="about-text">
+          <p>
+            Full Stack Developer with 5+ years of professional experience designing, developing, and maintaining scalable, secure, high-performance web applications. Core expertise in Laravel, RESTful API development, React.js, Vue.js, MySQL, and PostgreSQL, with hands-on experience in custom Shopify app development, multi-tenant SaaS architecture, payment gateway and third-party API integrations, and analytics dashboards. End-to-end project ownership from requirement analysis to production support, delivered within deadlines.
+          </p>
+        </section>
+
+        <section class="skill-groups">
+
+          <h3 class="h3 service-title">Technical skills</h3>
+
+          <div class="skill-group">
+            <h4 class="h4 skill-group-title">Backend</h4>
+            <ul class="skill-tags">
+              <li class="skill-tag">PHP</li>
+              <li class="skill-tag">Laravel</li>
+              <li class="skill-tag">RESTful APIs</li>
+              <li class="skill-tag">MVC Architecture</li>
+              <li class="skill-tag">API Authentication</li>
+              <li class="skill-tag">Queues &amp; Background Jobs</li>
+              <li class="skill-tag">Cron Jobs</li>
+              <li class="skill-tag">Redis Caching</li>
+              <li class="skill-tag">CodeIgniter</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h4 class="h4 skill-group-title">Frontend</h4>
+            <ul class="skill-tags">
+              <li class="skill-tag">React.js</li>
+              <li class="skill-tag">Vue.js</li>
+              <li class="skill-tag">JavaScript</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h4 class="h4 skill-group-title">Databases</h4>
+            <ul class="skill-tags">
+              <li class="skill-tag">MySQL</li>
+              <li class="skill-tag">PostgreSQL</li>
+              <li class="skill-tag">Database Design</li>
+              <li class="skill-tag">Query Optimization</li>
+              <li class="skill-tag">Multi-Tenant Database Architecture</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h4 class="h4 skill-group-title">E-commerce &amp; Integrations</h4>
+            <ul class="skill-tags">
+              <li class="skill-tag">Shopify Custom App Development</li>
+              <li class="skill-tag">Shopify API &amp; Webhooks</li>
+              <li class="skill-tag">Payment Gateway Integration (Stripe)</li>
+              <li class="skill-tag">Third-Party API Integration</li>
+              <li class="skill-tag">Google Maps Integration</li>
+              <li class="skill-tag">Push Notifications (FCM, OneSignal)</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h4 class="h4 skill-group-title">Tools Support</h4>
+            <ul class="skill-tags">
+              <li class="skill-tag">Git</li>
+              <li class="skill-tag">Docker</li>
+              <li class="skill-tag">Linux</li>
+              <li class="skill-tag">Nginx</li>
+            </ul>
+          </div>
+
+          <div class="skill-group">
+            <h4 class="h4 skill-group-title">Leadership &amp; Delivery</h4>
+            <ul class="skill-tags">
+              <li class="skill-tag">Technical Leadership</li>
+              <li class="skill-tag">Team Coordination</li>
+              <li class="skill-tag">Client Communication</li>
+              <li class="skill-tag">Requirement Analysis</li>
+              <li class="skill-tag">Project Management</li>
+            </ul>
+          </div>
+
+        </section>
+
+        <section class="languages">
+
+          <h3 class="h3 service-title">Languages</h3>
+
+          <ul class="skill-tags">
+            <li class="skill-tag">Gujarati</li>
+            <li class="skill-tag">Hindi</li>
+            <li class="skill-tag">English</li>
+          </ul>
+
+        </section>
+
+      </article>
+
+
+
+
+
+      <!--
+        - #RESUME
+      -->
+
+      <article class="resume" data-page="resume">
+
+        <header>
+          <h2 class="h2 article-title">Resume</h2>
+        </header>
+
+        <section class="timeline">
+
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="book-outline"></ion-icon>
+            </div>
+
+            <h3 class="h3">Experience</h3>
+          </div>
+
+          <ol class="timeline-list">
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">Full Stack Developer — Crawlapps Technologies</h4>
+
+              <span>December 2023 - Present</span>
+
+              <p class="timeline-text">
+                Laravel, React.js, Vue.js, MySQL, PostgreSQL, Redis, Shopify API &amp; Webhooks, FCM, OneSignal, Git, Docker, Linux, Nginx
+              </p>
+
+              <ul class="timeline-points">
+                <li>Develop and maintain a Shopify app ecosystem on a Laravel multi-tenant architecture in which each store connects through its own dynamic database connection.</li>
+                <li>Engineered push notification infrastructure using FCM and OneSignal, and built analytics dashboard systems.</li>
+                <li>Implemented queues, background jobs, cron jobs, and Redis caching; work across React.js, Vue.js, and PostgreSQL and manage multiple database environments.</li>
+                <li>Resolve production issues, implement new features, and improve existing functionality in live applications using Git and Docker.</li>
+                <li>Manage queue workers with Supervisor, install and configure server packages, and fix permission issues on Linux/Nginx servers.</li>
+                <li>Coordinate with the team and clients to keep requirements clear and releases on time.</li>
+              </ul>
+
+            </li>
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">Senior Laravel Developer — Vraj Technosys</h4>
+
+              <span>February 2023 - November 2023</span>
+
+              <p class="timeline-text">
+                Laravel, Blade, Vue.js, JavaScript, MySQL, REST APIS
+              </p>
+
+              <ul class="timeline-points">
+                <li>Worked on diverse projects including medicine ordering systems, sports venue booking platforms, and job management applications.</li>
+                <li>Developed and integrated RESTful APIs to support application functionality and third-party integrations.</li>
+                <li>Handled client communication, requirement analysis, and database operations; contributed to clean code, debugging, and performance improvements.</li>
+              </ul>
+
+            </li>
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">PHP / Laravel Developer — Gravity Infotech</h4>
+
+              <span>August 2021 - January 2023</span>
+
+              <p class="timeline-text">
+                PHP, Laravel, MySQL, Google Maps, Payment Gateways, REST APIS
+              </p>
+
+              <ul class="timeline-points">
+                <li>Developed single and multi-owner food ordering platforms with order management, Google Maps-based live order tracking, and custom wallet management.</li>
+                <li>Built service booking systems with configurable business hours and time-slot management.</li>
+                <li>Integrated multiple payment gateways for secure online transactions; worked on backend, database management, and API integrations.</li>
+              </ul>
+
+            </li>
+
+          </ol>
+
+        </section>
+
+        <section class="timeline">
+
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="book-outline"></ion-icon>
+            </div>
+
+            <h3 class="h3">Education</h3>
+          </div>
+
+          <ol class="timeline-list">
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">Bachelor of Computer Applications (BCA)</h4>
+
+              <span>2018-2021</span>
+
+              <p class="timeline-text">
+                Vivekanand College for Advanced Computer and Information Science, Surat | SGPA: 8.8/10
+              </p>
+
+            </li>
+
+          </ol>
+
+        </section>
+
+      </article>
+
+
+
+
+
+      <!--
+        - #PORTFOLIO
+      -->
+
+      <article class="portfolio" data-page="portfolio">
+
+        <header>
+          <h2 class="h2 article-title">Portfolio</h2>
+        </header>
+
+        <section class="projects">
+
+          <ul class="filter-list">
+
+            <li class="filter-item">
+              <button class="active" data-filter-btn>All</button>
+            </li>
+
+            <li class="filter-item">
+              <button data-filter-btn>Crawlapps Technologies</button>
+            </li>
+
+            <li class="filter-item">
+              <button data-filter-btn>Vraj Technosys</button>
+            </li>
+
+            <li class="filter-item">
+              <button data-filter-btn>Gravity Infotech</button>
+            </li>
+
+          </ul>
+
+          <div class="filter-select-box">
+
+            <button class="filter-select" data-select>
+
+              <div class="select-value" data-selecct-value>All</div>
+
+              <div class="select-icon">
+                <ion-icon name="chevron-down"></ion-icon>
+              </div>
+
+            </button>
+
+            <ul class="select-list">
+
+              <li class="select-item">
+                <button data-select-item>All</button>
+              </li>
+
+              <li class="select-item">
+                <button data-select-item>Crawlapps Technologies</button>
+              </li>
+
+              <li class="select-item">
+                <button data-select-item>Vraj Technosys</button>
+              </li>
+
+              <li class="select-item">
+                <button data-select-item>Gravity Infotech</button>
+              </li>
+
+            </ul>
+
+          </div>
+
+          <ul class="project-list">
+
+            <li class="project-item active" data-filter-item data-category="crawlapps technologies">
+
+              <figure class="project-img">
+                <img src="./assets/images/project-1.jpg" alt="Mobile App Builder - Shopify Sales Channel" loading="lazy">
+              </figure>
+
+              <h3 class="project-title">Mobile App Builder - Shopify Sales Channel</h3>
+
+              <p class="project-category">Crawlapps Technologies</p>
+
+              <p class="project-meta">Laravel, React.js, MySQL, REST APIS</p>
+
+              <p class="project-desc">
+                Architected and developed a multi-tenant Shopify application using Laravel, with centralized and store-specific MySQL databases, along with automated store onboarding covering database provisioning and product and collection synchronization. Developed user activity tracking and dynamic customer segmentation to enable behavior-based marketing, targeted notifications, and custom notification segments. Built interactive analytics dashboards with date-range comparisons, automated notifications, and dynamic product discount and inventory visibility features.
+              </p>
+
+            </li>
+
+            <li class="project-item active" data-filter-item data-category="crawlapps technologies">
+
+              <figure class="project-img">
+                <img src="./assets/images/project-2.png" alt="Property Selling &amp; Management System" loading="lazy">
+              </figure>
+
+              <h3 class="project-title">Property Selling &amp; Management System</h3>
+
+              <p class="project-category">Crawlapps Technologies</p>
+
+              <p class="project-meta">Laravel, Vue.js, MySQL, REST APIS</p>
+
+              <p class="project-desc">
+                Enhanced an existing Laravel-based property management platform by implementing new features, fixing issues, and adapting workflows to client requirements. Implemented property deep links and location-based filtering using latitude, longitude, and configurable distance parameters. Optimized database queries and structures for property lead management and improved admin panel functionality with detailed property views.
+              </p>
+
+            </li>
+
+            <li class="project-item active" data-filter-item data-category="crawlapps technologies">
+
+              <figure class="project-img">
+                <img src="./assets/images/project-3.jpg" alt="SaaS eCommerce Platform" loading="lazy">
+              </figure>
+
+              <h3 class="project-title">SaaS eCommerce Platform</h3>
+
+              <p class="project-category">Crawlapps Technologies</p>
+
+              <p class="project-meta">CodeIgniter, PHP, MySQL, Stripe</p>
+
+              <p class="project-desc">
+                Took ownership of an incomplete CodeIgniter application, resolving architectural issues, missing features, and backend inconsistencies to make it production-ready. Improved database structure with proper indexing and foreign key relationships, while fixing API, validation, and error-handling issues. Implemented Stripe subscription and payment workflows with configurable platform commissions and a deferred settlement strategy to minimize unnecessary transaction and refund charges. Completed order processing workflows, tested core functionalities, and delivered the application as a working solution.
+              </p>
+
+            </li>
+
+            <li class="project-item active" data-filter-item data-category="crawlapps technologies">
+
+              <figure class="project-img">
+                <img src="./assets/images/project-4.png" alt="Stock Management &amp; Inventory System" loading="lazy">
+              </figure>
+
+              <h3 class="project-title">Stock Management &amp; Inventory System</h3>
+
+              <p class="project-category">Crawlapps Technologies</p>
+
+              <p class="project-meta">Laravel, Vue.js, MySQL, REST APIS</p>
+
+              <p class="project-desc">
+                Enhanced a Laravel-based wholesale inventory system for AC spare parts, improving stock calculations and multi-location inventory management. Improved admin dashboards, role-based access, and order activity tracking for better inventory visibility and operational control. Enhanced master product and bundle product management, along with backend business logic, database structures, and Vue.js admin panel functionality.
+              </p>
+
+            </li>
+
+            <li class="project-item active" data-filter-item data-category="vraj technosys">
+
+              <figure class="project-img">
+                <img src="./assets/images/project-5.png" alt="Medicine Ordering System" loading="lazy">
+              </figure>
+
+              <h3 class="project-title">Medicine Ordering System</h3>
+
+              <p class="project-category">Vraj Technosys</p>
+
+              <p class="project-meta">Laravel, JavaScript, Vue.js, MySQL, REST APIS</p>
+
+              <p class="project-desc">
+                Web-based medicine ordering and management application with a companion Flutter mobile app. Responsible for backend development and REST API integration.
+              </p>
+
+            </li>
+
+            <li class="project-item active" data-filter-item data-category="vraj technosys">
+
+              <figure class="project-img">
+                <img src="./assets/images/project-6.png" alt="Sports Venue Booking System" loading="lazy">
+              </figure>
+
+              <h3 class="project-title">Sports Venue Booking System</h3>
+
+              <p class="project-category">Vraj Technosys</p>
+
+              <p class="project-meta">Laravel, JavaScript, MySQL, REST APIS</p>
+
+              <p class="project-desc">
+                Developed a booking system with ground and venue reservations, booking management, and streamlined application workflows.
+              </p>
+
+            </li>
+
+            <li class="project-item active" data-filter-item data-category="gravity infotech">
+
+              <figure class="project-img">
+                <img src="./assets/images/project-7.png" alt="Grocery &amp; Food Ordering Platform - SaaS" loading="lazy">
+              </figure>
+
+              <h3 class="project-title">Grocery &amp; Food Ordering Platform - SaaS</h3>
+
+              <p class="project-category">Gravity Infotech</p>
+
+              <p class="project-meta">Laravel, MySQL, Google Maps, Payment Gateways</p>
+
+              <p class="project-desc">
+                Developed a single and multi-owner food and grocery ordering platform with Google Maps live tracking, custom wallet management, multiple payment gateways, and order processing, plus an analytics dashboard for revenue, profit, sales, vendor performance, customer insights, and financial reporting.
+              </p>
+
+            </li>
+
+            <li class="project-item active" data-filter-item data-category="gravity infotech">
+
+              <figure class="project-img">
+                <img src="./assets/images/project-8.jpg" alt="Handyman / Service Booking Platform - SaaS" loading="lazy">
+              </figure>
+
+              <h3 class="project-title">Handyman / Service Booking Platform - SaaS</h3>
+
+              <p class="project-category">Gravity Infotech</p>
+
+              <p class="project-meta">Laravel, JavaScript, MySQL</p>
+
+              <p class="project-desc">
+                Developed a service booking platform with configurable working hours, time-slot scheduling, service management, subscription handling, role-based permissions, and an interactive dashboard for revenue and booking analytics.
+              </p>
+
+            </li>
+
+            <li class="project-item active" data-filter-item data-category="gravity infotech">
+
+              <figure class="project-img">
+                <img src="./assets/images/project-9.png" alt="VCard Generator" loading="lazy">
+              </figure>
+
+              <h3 class="project-title">VCard Generator</h3>
+
+              <p class="project-category">Gravity Infotech</p>
+
+              <p class="project-meta">Laravel, JavaScript, MySQL</p>
+
+              <p class="project-desc">
+                Developed a dynamic VCard generator with drag-and-drop section management, customizable layouts, real-time previews, and an analytics dashboard tracking card visits, clicks, and engagement.
+              </p>
+
+            </li>
+
+          </ul>
+
+        </section>
+
+      </article>
+
+
+
+
+
+      <!--
+        - #CONTACT
+      -->
+
+      <article class="contact" data-page="contact">
+
+        <header>
+          <h2 class="h2 article-title">Contact</h2>
+        </header>
+
+        <ul class="contacts-list">
+
+          <li class="contact-item">
+
+            <div class="icon-box">
+              <ion-icon name="mail-outline"></ion-icon>
+            </div>
+
+            <div class="contact-info">
+              <p class="contact-title">Email</p>
+
+              <a href="mailto:rahulghaskata01@gmail.com" class="contact-link">rahulghaskata01@gmail.com</a>
+            </div>
+
+          </li>
+
+          <li class="contact-item">
+
+            <div class="icon-box">
+              <ion-icon name="phone-portrait-outline"></ion-icon>
+            </div>
+
+            <div class="contact-info">
+              <p class="contact-title">Phone</p>
+
+              <a href="tel:+919737661287" class="contact-link">+91 9737661287</a>
+            </div>
+
+          </li>
+
+          <li class="contact-item">
+
+            <div class="icon-box">
+              <ion-icon name="location-outline"></ion-icon>
+            </div>
+
+            <div class="contact-info">
+              <p class="contact-title">Location</p>
+
+              <address>Katargam, Surat, Gujarat, India - 395004</address>
+            </div>
+
+          </li>
+
+        </ul>
+
+        <section class="mapbox" data-mapbox>
+          <figure>
+            <iframe
+              src="https://maps.google.com/maps?q=Katargam,%20Surat,%20Gujarat%20395004,%20India&amp;z=14&amp;output=embed"
+              width="400" height="300" loading="lazy" title="Katargam, Surat, Gujarat, India - 395004"></iframe>
+          </figure>
+        </section>
+
+        <section class="contact-form">
+
+          <h3 class="h3 form-title">Contact Form</h3>
+
+          <form action="#" class="form" data-form>
+
+            <div class="input-wrapper">
+              <input type="text" name="fullname" class="form-input" placeholder="Full name" required data-form-input>
+
+              <input type="email" name="email" class="form-input" placeholder="Email address" required data-form-input>
+            </div>
+
+            <textarea name="message" class="form-input" placeholder="Your Message" required data-form-input></textarea>
+
+            <button class="form-btn" type="submit" disabled data-form-btn>
+              <ion-icon name="paper-plane"></ion-icon>
+              <span>Send Message</span>
+            </button>
+
+          </form>
+
+        </section>
+
+      </article>
+
+    </div>
+
+  </main>
+
+
+
+
+
+
+  <!--
+    - custom js link
+  -->
+  <script src="./assets/js/script.js"></script>
+
+  <!--
+    - ionicon link
+  -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+</body>
+
+</html>
