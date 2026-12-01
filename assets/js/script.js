@@ -1,159 +1,665 @@
+
 'use strict';
 
+/*-----------------------------------*\
+  #PORTFOLIO APPLICATION
+\*-----------------------------------*/
 
+document.addEventListener('DOMContentLoaded', () => {
 
-// element toggle function
-const elementToggleFunc = function (elem) { elem.classList.toggle("active"); }
+  const DATA = window.PORTFOLIO_DATA;
 
-
-
-// sidebar variables
-const sidebar = document.querySelector("[data-sidebar]");
-const sidebarBtn = document.querySelector("[data-sidebar-btn]");
-
-// sidebar toggle functionality for mobile
-sidebarBtn.addEventListener("click", function () { elementToggleFunc(sidebar); });
-
-
-
-// testimonials modal (only if that section is present)
-const testimonialsItem = document.querySelectorAll("[data-testimonials-item]");
-const modalContainer = document.querySelector("[data-modal-container]");
-const modalCloseBtn = document.querySelector("[data-modal-close-btn]");
-const overlay = document.querySelector("[data-overlay]");
-
-if (modalContainer && modalCloseBtn && overlay) {
-
-  const modalImg = document.querySelector("[data-modal-img]");
-  const modalTitle = document.querySelector("[data-modal-title]");
-  const modalText = document.querySelector("[data-modal-text]");
-
-  const testimonialsModalFunc = function () {
-    modalContainer.classList.toggle("active");
-    overlay.classList.toggle("active");
+  if (!DATA) {
+    console.error('Portfolio data not found. Check assets/js/data.js');
+    return;
   }
 
-  for (let i = 0; i < testimonialsItem.length; i++) {
 
-    testimonialsItem[i].addEventListener("click", function () {
+  /*-----------------------------------*\
+    #HELPERS
+  \*-----------------------------------*/
 
-      modalImg.src = this.querySelector("[data-testimonials-avatar]").src;
-      modalImg.alt = this.querySelector("[data-testimonials-avatar]").alt;
-      modalTitle.innerHTML = this.querySelector("[data-testimonials-title]").innerHTML;
-      modalText.innerHTML = this.querySelector("[data-testimonials-text]").innerHTML;
+  const $ = (selector, parent = document) =>
+    parent.querySelector(selector);
 
-      testimonialsModalFunc();
+  const $$ = (selector, parent = document) =>
+    [...parent.querySelectorAll(selector)];
+
+  const escapeHTML = (value = '') =>
+    String(value).replace(/[&<>"']/g, char => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    })[char]);
+
+  const safeURL = (value = '') => {
+    try {
+      const url = new URL(value, window.location.href);
+
+      if (['http:', 'https:', 'mailto:', 'tel:'].includes(url.protocol)) {
+        return url.href;
+      }
+
+      return '';
+    } catch {
+      return '';
+    }
+  };
+
+  const renderTags = (items = []) => `
+    <ul class="skill-tags">
+      ${items.map(item => `
+        <li class="skill-tag">${escapeHTML(item)}</li>
+      `).join('')}
+    </ul>
+  `;
+
+
+  /*-----------------------------------*\
+    #PERSONAL INFORMATION
+  \*-----------------------------------*/
+
+  function renderPersonalInfo() {
+
+    const { personal } = DATA;
+
+    document.title =
+      `${personal.name} - ${personal.designation}`;
+
+    $('#profile-name').textContent = personal.name;
+
+    $('#profile-designation').textContent =
+      personal.designation;
+
+    $('#profile-avatar').src = personal.avatar;
+
+    $('#profile-avatar').alt =
+      `${personal.name} profile photo`;
+
+    const favicon = $('link[rel="shortcut icon"]');
+
+    if (favicon && personal.favicon) {
+      favicon.href = personal.favicon;
+    }
+
+    const contacts = [
+      {
+        title: 'Email',
+        value: personal.email,
+        icon: 'mail-outline',
+        href: `mailto:${personal.email}`
+      },
+      {
+        title: 'Phone',
+        value: personal.phone,
+        icon: 'phone-portrait-outline',
+        href: `tel:${personal.phone.replace(/\s/g, '')}`
+      },
+      {
+        title: 'Location',
+        value: personal.location,
+        icon: 'location-outline'
+      }
+    ];
+
+    const contactHTML = contacts.map(contact => `
+      <li class="contact-item">
+
+        <div class="icon-box">
+          <ion-icon name="${contact.icon}"></ion-icon>
+        </div>
+
+        <div class="contact-info">
+
+          <p class="contact-title">
+            ${escapeHTML(contact.title)}
+          </p>
+
+          ${
+            contact.href
+              ? `<a class="contact-link"
+                   href="${escapeHTML(contact.href)}">
+                   ${escapeHTML(contact.value)}
+                 </a>`
+              : `<address>${escapeHTML(contact.value)}</address>`
+          }
+
+        </div>
+
+      </li>
+    `).join('');
+
+    $('#sidebar-contacts').innerHTML = contactHTML;
+
+    $('#contact-page-list').innerHTML = contactHTML;
+
+    $('#social-links').innerHTML =
+      personal.socialLinks.map(social => {
+
+        const href = safeURL(social.url);
+
+        if (!href) return '';
+
+        return `
+          <li class="social-item">
+            <a
+              href="${escapeHTML(href)}"
+              class="social-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="${escapeHTML(social.name)}"
+            >
+              <ion-icon name="${escapeHTML(social.icon)}"></ion-icon>
+            </a>
+          </li>
+        `;
+
+      }).join('');
+
+    if (personal.resume) {
+
+      const resumeURL = safeURL(personal.resume);
+
+      if (resumeURL) {
+        $('#resume-download').innerHTML = `
+          <a
+            href="${escapeHTML(resumeURL)}"
+            class="resume-btn"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <ion-icon name="download-outline"></ion-icon>
+            Download Resume
+          </a>
+        `;
+      }
+    }
+
+  }
+
+
+  /*-----------------------------------*\
+    #ABOUT
+  \*-----------------------------------*/
+
+  function renderAbout() {
+
+    const { about } = DATA;
+
+    $('#about-title').textContent = about.title;
+
+    $('#about-content').innerHTML =
+      about.description.map(paragraph => `
+        <p>${escapeHTML(paragraph)}</p>
+      `).join('');
+
+  }
+
+
+  /*-----------------------------------*\
+    #SKILLS
+  \*-----------------------------------*/
+
+  function renderSkills() {
+
+    $('#skills-container').innerHTML =
+      DATA.skills.map(group => `
+        <div class="skill-group">
+
+          <h4 class="h4 skill-group-title">
+            ${escapeHTML(group.category)}
+          </h4>
+
+          ${renderTags(group.items)}
+
+        </div>
+      `).join('');
+
+    $('#languages-container').innerHTML =
+      DATA.languages.map(language => `
+        <li class="skill-tag">
+          ${escapeHTML(language)}
+        </li>
+      `).join('');
+
+  }
+
+
+  /*-----------------------------------*\
+    #EXPERIENCE
+  \*-----------------------------------*/
+
+  function renderExperience() {
+
+    $('#experience-container').innerHTML =
+      DATA.experience.map(job => `
+
+        <li class="timeline-item">
+
+          <h4 class="h4 timeline-item-title">
+            ${escapeHTML(job.designation)}
+            — ${escapeHTML(job.company)}
+          </h4>
+
+          <span>${escapeHTML(job.duration)}</span>
+
+          ${renderTags(job.technologies)}
+
+          <ul class="timeline-points">
+            ${job.responsibilities.map(point => `
+              <li>${escapeHTML(point)}</li>
+            `).join('')}
+          </ul>
+
+        </li>
+
+      `).join('');
+
+  }
+
+
+  /*-----------------------------------*\
+    #EDUCATION
+  \*-----------------------------------*/
+
+  function renderEducation() {
+
+    $('#education-container').innerHTML =
+      DATA.education.map(item => `
+
+        <li class="timeline-item">
+
+          <h4 class="h4 timeline-item-title">
+            ${escapeHTML(item.degree)}
+          </h4>
+
+          <span>${escapeHTML(item.duration)}</span>
+
+          <p class="timeline-text">
+            ${escapeHTML(item.institution)}
+            ${item.location
+              ? ` | ${escapeHTML(item.location)}`
+              : ''}
+          </p>
+
+          ${
+            item.result
+              ? `<p class="timeline-text">
+                   ${escapeHTML(item.result)}
+                 </p>`
+              : ''
+          }
+
+        </li>
+
+      `).join('');
+
+  }
+
+
+  /*-----------------------------------*\
+    #PORTFOLIO FILTERS
+  \*-----------------------------------*/
+
+  let selectedFilter = 'all';
+
+  function renderFilters() {
+
+    const categories = [
+      'all',
+      ...new Set(
+        DATA.projects.map(project => project.company)
+      )
+    ];
+
+    $('#filter-list').innerHTML =
+      categories.map(category => `
+        <li class="filter-item">
+          <button
+            class="${category === selectedFilter ? 'active' : ''}"
+            data-filter="${escapeHTML(category)}"
+          >
+            ${escapeHTML(category === 'all' ? 'All' : category)}
+          </button>
+        </li>
+      `).join('');
+
+    $('#select-list').innerHTML =
+      categories.map(category => `
+        <li class="select-item">
+          <button data-filter="${escapeHTML(category)}">
+            ${escapeHTML(category === 'all' ? 'All' : category)}
+          </button>
+        </li>
+      `).join('');
+
+    updateFilterLabel();
+
+  }
+
+
+  function updateFilterLabel() {
+
+    const label =
+      selectedFilter === 'all'
+        ? 'All'
+        : selectedFilter;
+
+    $('[data-select-value]').textContent = label;
+
+    $$('[data-filter]').forEach(button => {
+
+      const isActive =
+        button.dataset.filter === selectedFilter;
+
+      button.classList.toggle('active', isActive);
+
+      button.setAttribute(
+        'aria-pressed',
+        String(isActive)
+      );
 
     });
 
   }
 
-  modalCloseBtn.addEventListener("click", testimonialsModalFunc);
-  overlay.addEventListener("click", testimonialsModalFunc);
 
-}
+  /*-----------------------------------*\
+    #PROJECTS
+  \*-----------------------------------*/
 
+  function renderProjects() {
 
+    const filteredProjects = DATA.projects.filter(project => {
 
-// custom select variables
-const select = document.querySelector("[data-select]");
-const selectItems = document.querySelectorAll("[data-select-item]");
-const selectValue = document.querySelector("[data-selecct-value]");
-const filterBtn = document.querySelectorAll("[data-filter-btn]");
+      return (
+        selectedFilter === 'all' ||
+        project.company === selectedFilter
+      );
 
-select.addEventListener("click", function () { elementToggleFunc(this); });
+    });
 
-// add event in all select items
-for (let i = 0; i < selectItems.length; i++) {
-  selectItems[i].addEventListener("click", function () {
+    $('#project-list').innerHTML =
+      filteredProjects.map(project => {
 
-    let selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
-    elementToggleFunc(select);
-    filterFunc(selectedValue);
+        const image = safeURL(project.image);
 
-  });
-}
+        return `
 
-// filter variables
-const filterItems = document.querySelectorAll("[data-filter-item]");
+          <li class="project-item">
 
-const filterFunc = function (selectedValue) {
+            <div class="project-img">
 
-  for (let i = 0; i < filterItems.length; i++) {
+              ${
+                image
+                  ? `<img
+                       src="${escapeHTML(image)}"
+                       alt="${escapeHTML(project.title)}"
+                       loading="lazy"
+                     >`
+                  : `<div class="project-placeholder">
+                       ${escapeHTML(project.title)}
+                     </div>`
+              }
 
-    if (selectedValue === "all") {
-      filterItems[i].classList.add("active");
-    } else if (selectedValue === filterItems[i].dataset.category) {
-      filterItems[i].classList.add("active");
-    } else {
-      filterItems[i].classList.remove("active");
-    }
+            </div>
+
+            <h3 class="project-title">
+              ${escapeHTML(project.title)}
+            </h3>
+
+            <p class="project-category">
+              ${escapeHTML(project.company)}
+            </p>
+
+            ${
+              project.category
+                ? `<p class="project-category">
+                     ${escapeHTML(project.category)}
+                   </p>`
+                : ''
+            }
+
+            <p class="project-meta">
+              ${escapeHTML(project.technologies.join(' • '))}
+            </p>
+
+            <p class="project-desc">
+              ${escapeHTML(project.description)}
+            </p>
+
+          </li>
+
+        `;
+
+      }).join('');
+
+    updateFilterLabel();
+
+    $('#project-list').classList.remove('filter-refresh');
+
+    // Restart entrance animation
+    void $('#project-list').offsetWidth;
+
+    $('#project-list').classList.add('filter-refresh');
 
   }
 
-}
 
-// add event in all filter button items for large screen
-let lastClickedBtn = filterBtn[0];
+  /*-----------------------------------*\
+    #FILTER EVENTS
+  \*-----------------------------------*/
 
-for (let i = 0; i < filterBtn.length; i++) {
+  function initPortfolioFilters() {
 
-  filterBtn[i].addEventListener("click", function () {
+    $('#filter-list').addEventListener('click', event => {
 
-    let selectedValue = this.innerText.toLowerCase();
-    selectValue.innerText = this.innerText;
-    filterFunc(selectedValue);
+      const button = event.target.closest('[data-filter]');
 
-    lastClickedBtn.classList.remove("active");
-    this.classList.add("active");
-    lastClickedBtn = this;
+      if (!button) return;
 
-  });
+      selectedFilter = button.dataset.filter;
 
-}
+      renderProjects();
 
+    });
 
+    $('#select-list').addEventListener('click', event => {
 
-// contact form variables
-const form = document.querySelector("[data-form]");
-const formInputs = document.querySelectorAll("[data-form-input]");
-const formBtn = document.querySelector("[data-form-btn]");
+      const button = event.target.closest('[data-filter]');
 
-// add event to all form input field
-for (let i = 0; i < formInputs.length; i++) {
-  formInputs[i].addEventListener("input", function () {
+      if (!button) return;
 
-    // check form validation
-    if (form.checkValidity()) {
-      formBtn.removeAttribute("disabled");
-    } else {
-      formBtn.setAttribute("disabled", "");
-    }
+      selectedFilter = button.dataset.filter;
 
-  });
-}
+      renderProjects();
 
+      const select = $('[data-select]');
 
+      select.classList.remove('active');
+      select.setAttribute('aria-expanded', 'false');
 
-// page navigation variables
-const navigationLinks = document.querySelectorAll("[data-nav-link]");
-const pages = document.querySelectorAll("[data-page]");
+    });
 
-// add event to all nav link
-for (let i = 0; i < navigationLinks.length; i++) {
-  navigationLinks[i].addEventListener("click", function () {
+    $('[data-select]').addEventListener('click', function () {
 
-    for (let i = 0; i < pages.length; i++) {
-      if (this.innerHTML.toLowerCase() === pages[i].dataset.page) {
-        pages[i].classList.add("active");
-        navigationLinks[i].classList.add("active");
-        window.scrollTo(0, 0);
-      } else {
-        pages[i].classList.remove("active");
-        navigationLinks[i].classList.remove("active");
+      const active = this.classList.toggle('active');
+
+      this.setAttribute('aria-expanded', String(active));
+
+    });
+
+    document.addEventListener('click', event => {
+
+      const select = $('[data-select]');
+
+      if (
+        !select.contains(event.target) &&
+        !$('#select-list').contains(event.target)
+      ) {
+        select.classList.remove('active');
+        select.setAttribute('aria-expanded', 'false');
       }
-    }
 
-  });
-}
+    });
+
+  }
+
+
+  /*-----------------------------------*\
+    #NAVIGATION
+  \*-----------------------------------*/
+
+  function initNavigation() {
+
+    const navLinks = $$('[data-nav-link]');
+    const pages = $$('[data-page]');
+
+    navLinks.forEach(link => {
+
+      link.addEventListener('click', () => {
+
+        const target = link.dataset.navLink;
+
+        pages.forEach(page => {
+          page.classList.toggle(
+            'active',
+            page.dataset.page === target
+          );
+        });
+
+        navLinks.forEach(nav => {
+          nav.classList.toggle(
+            'active',
+            nav === link
+          );
+        });
+
+        window.scrollTo({
+          top: 0,
+          behavior: 'smooth'
+        });
+
+      });
+
+    });
+
+  }
+
+
+  /*-----------------------------------*\
+    #SIDEBAR
+  \*-----------------------------------*/
+
+  function initSidebar() {
+
+    const sidebar = $('[data-sidebar]');
+    const button = $('[data-sidebar-btn]');
+
+    button.addEventListener('click', () => {
+
+      const active = sidebar.classList.toggle('active');
+
+      button.setAttribute('aria-expanded', String(active));
+
+      button.querySelector('span').textContent =
+        active ? 'Hide Contacts' : 'Show Contacts';
+
+    });
+
+  }
+
+
+  /*-----------------------------------*\
+    #CONTACT MAP
+  \*-----------------------------------*/
+
+  function renderMap() {
+
+    const query = DATA.contact.mapQuery;
+
+    $('#contact-map').src =
+      `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=14&output=embed`;
+
+  }
+
+
+  /*-----------------------------------*\
+    #CONTACT FORM
+  \*-----------------------------------*/
+
+  function initContactForm() {
+
+    const form = $('#contact-form');
+
+    form.addEventListener('submit', event => {
+
+      event.preventDefault();
+
+      if (!form.reportValidity()) return;
+
+      const formData = new FormData(form);
+
+      const name = formData.get('fullname');
+      const email = formData.get('email');
+      const message = formData.get('message');
+
+      const subject = encodeURIComponent(
+        `Portfolio Contact - ${name}`
+      );
+
+      const body = encodeURIComponent(
+        `Name: ${name}\n` +
+        `Email: ${email}\n\n` +
+        `Message:\n${message}`
+      );
+
+      const recipient = DATA.contact.formEmail;
+
+      window.location.href =
+        `mailto:${recipient}?subject=${subject}&body=${body}`;
+
+    });
+
+  }
+
+
+  /*-----------------------------------*\
+    #INITIALIZE APPLICATION
+  \*-----------------------------------*/
+
+  function init() {
+
+    renderPersonalInfo();
+
+    renderAbout();
+
+    renderSkills();
+
+    renderExperience();
+
+    renderEducation();
+
+    renderFilters();
+
+    renderProjects();
+
+    renderMap();
+
+    initNavigation();
+
+    initSidebar();
+
+    initPortfolioFilters();
+
+    initContactForm();
+
+    console.log('Portfolio initialized successfully.');
+
+  }
+
+  init();
+
+});
