@@ -1,4 +1,3 @@
-
 'use strict';
 
 /*-----------------------------------*\
@@ -22,8 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const $ = (selector, parent = document) =>
     parent.querySelector(selector);
 
-  const $$ = (selector, parent = document) =>
-    [...parent.querySelectorAll(selector)];
+  const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
 
   const escapeHTML = (value = '') =>
     String(value).replace(/[&<>"']/g, char => ({
@@ -63,7 +61,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderPersonalInfo() {
 
-    const { personal } = DATA;
+    const {
+      personal
+    } = DATA;
 
     document.title =
       `${personal.name} - ${personal.designation}`;
@@ -84,8 +84,7 @@ document.addEventListener('DOMContentLoaded', () => {
       favicon.href = personal.favicon;
     }
 
-    const contacts = [
-      {
+    const contacts = [{
         title: 'Email',
         value: personal.email,
         icon: 'mail-outline',
@@ -186,7 +185,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderAbout() {
 
-    const { about } = DATA;
+    const {
+      about
+    } = DATA;
 
     $('#about-title').textContent = about.title;
 
@@ -343,9 +344,9 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateFilterLabel() {
 
     const label =
-      selectedFilter === 'all'
-        ? 'All'
-        : selectedFilter;
+      selectedFilter === 'all' ?
+      'All' :
+      selectedFilter;
 
     $('[data-select-value]').textContent = label;
 
@@ -385,26 +386,14 @@ document.addEventListener('DOMContentLoaded', () => {
       filteredProjects.map(project => {
 
         const image = safeURL(project.image);
+        var projectImg = '';
+        if (image) {
+          projectImg = `<div class="project-img"><img src="${escapeHTML(image)}" alt="${escapeHTML(project.title)}" loading="lazy"> </div>`;
+        }
 
         return `
 
           <li class="project-item">
-
-            <div class="project-img">
-
-              ${
-                image
-                  ? `<img
-                       src="${escapeHTML(image)}"
-                       alt="${escapeHTML(project.title)}"
-                       loading="lazy"
-                     >`
-                  : `<div class="project-placeholder">
-                       ${escapeHTML(project.title)}
-                     </div>`
-              }
-
-            </div>
 
             <h3 class="project-title">
               ${escapeHTML(project.title)}
