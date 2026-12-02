@@ -21,7 +21,8 @@ document.addEventListener('DOMContentLoaded', () => {
   const $ = (selector, parent = document) =>
     parent.querySelector(selector);
 
-  const $$ = (selector, parent = document) => [...parent.querySelectorAll(selector)];
+  const $$ = (selector, parent = document) =>
+    [...parent.querySelectorAll(selector)];
 
   const escapeHTML = (value = '') =>
     String(value).replace(/[&<>"']/g, char => ({
@@ -34,9 +35,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const safeURL = (value = '') => {
     try {
-      const url = new URL(value, window.location.href);
+      const url = new URL(value, document.baseURI);
 
-      if (['http:', 'https:', 'mailto:', 'tel:'].includes(url.protocol)) {
+      if (['http:', 'https:', 'file:'].includes(url.protocol)) {
         return url.href;
       }
 
@@ -84,7 +85,8 @@ document.addEventListener('DOMContentLoaded', () => {
       favicon.href = personal.favicon;
     }
 
-    const contacts = [{
+    const contacts = [
+      {
         title: 'Email',
         value: personal.email,
         icon: 'mail-outline',
@@ -116,14 +118,13 @@ document.addEventListener('DOMContentLoaded', () => {
             ${escapeHTML(contact.title)}
           </p>
 
-          ${
-            contact.href
-              ? `<a class="contact-link"
+          ${contact.href
+        ? `<a class="contact-link"
                    href="${escapeHTML(contact.href)}">
                    ${escapeHTML(contact.value)}
                  </a>`
-              : `<address>${escapeHTML(contact.value)}</address>`
-          }
+        : `<address>${escapeHTML(contact.value)}</address>`
+      }
 
         </div>
 
@@ -162,17 +163,41 @@ document.addEventListener('DOMContentLoaded', () => {
       const resumeURL = safeURL(personal.resume);
 
       if (resumeURL) {
-        $('#resume-download').innerHTML = `
-          <a
-            href="${escapeHTML(resumeURL)}"
-            class="resume-btn"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <ion-icon name="download-outline"></ion-icon>
-            Download Resume
-          </a>
-        `;
+        const safeResumeHref = escapeHTML(resumeURL);
+        const sidebarResume = $('#resume-download');
+        const pageResume = $('#resume-page-download');
+
+        if (sidebarResume) {
+          sidebarResume.innerHTML = `
+            <a
+              href="${safeResumeHref}"
+              class="resume-btn resume-btn--compact"
+              download="Rahul-Ghaskata-Resume.pdf"
+              rel="noopener noreferrer"
+              aria-label="Download Resume PDF"
+              title="Download Resume (PDF)"
+            >
+              <ion-icon name="document-text-outline"></ion-icon>
+              <span>Resume</span>
+              <ion-icon name="download-outline" class="resume-btn__arrow"></ion-icon>
+            </a>
+          `;
+        }
+
+        if (pageResume) {
+          pageResume.innerHTML = `
+            <a
+              href="${safeResumeHref}"
+              class="resume-btn"
+              download="Rahul-Ghaskata-Resume.pdf"
+              rel="noopener noreferrer"
+            >
+              <ion-icon name="download-outline" class="resume-btn__arrow"></ion-icon>
+              <span>Download Resume</span>
+              <span class="resume-badge">PDF</span>
+            </a>
+          `;
+        }
       }
     }
 
@@ -185,9 +210,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function renderAbout() {
 
-    const {
-      about
-    } = DATA;
+    const { about } = DATA;
 
     $('#about-title').textContent = about.title;
 
@@ -281,17 +304,16 @@ document.addEventListener('DOMContentLoaded', () => {
           <p class="timeline-text">
             ${escapeHTML(item.institution)}
             ${item.location
-              ? ` | ${escapeHTML(item.location)}`
-              : ''}
+          ? ` | ${escapeHTML(item.location)}`
+          : ''}
           </p>
 
-          ${
-            item.result
-              ? `<p class="timeline-text">
+          ${item.result
+          ? `<p class="timeline-text">
                    ${escapeHTML(item.result)}
                  </p>`
-              : ''
-          }
+          : ''
+        }
 
         </li>
 
@@ -344,9 +366,9 @@ document.addEventListener('DOMContentLoaded', () => {
   function updateFilterLabel() {
 
     const label =
-      selectedFilter === 'all' ?
-      'All' :
-      selectedFilter;
+      selectedFilter === 'all'
+        ? 'All'
+        : selectedFilter;
 
     $('[data-select-value]').textContent = label;
 
@@ -385,15 +407,16 @@ document.addEventListener('DOMContentLoaded', () => {
     $('#project-list').innerHTML =
       filteredProjects.map(project => {
 
-        const image = safeURL(project.image);
+        const image = safeURL(project?.image);
         var projectImg = '';
-        if (image) {
+        if (project?.image && typeof project?.image != "undefined") {
           projectImg = `<div class="project-img"><img src="${escapeHTML(image)}" alt="${escapeHTML(project.title)}" loading="lazy"> </div>`;
         }
 
         return `
+            <li class="project-item" >
 
-          <li class="project-item">
+              ${projectImg}
 
             <h3 class="project-title">
               ${escapeHTML(project.title)}
@@ -403,13 +426,12 @@ document.addEventListener('DOMContentLoaded', () => {
               ${escapeHTML(project.company)}
             </p>
 
-            ${
-              project.category
-                ? `<p class="project-category">
+            ${project.category
+            ? `<p class="project-category">
                      ${escapeHTML(project.category)}
                    </p>`
-                : ''
-            }
+            : ''
+          }
 
             <p class="project-meta">
               ${escapeHTML(project.technologies.join(' • '))}
@@ -419,9 +441,9 @@ document.addEventListener('DOMContentLoaded', () => {
               ${escapeHTML(project.description)}
             </p>
 
-          </li>
+          </li >
 
-        `;
+            `;
 
       }).join('');
 

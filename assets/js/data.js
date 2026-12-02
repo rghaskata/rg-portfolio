@@ -6,22 +6,15 @@ window.PORTFOLIO_DATA = {
   personal: {
     name: "Rahul Ghaskata",
     designation: "Full Stack Developer",
-    avatar: "./assets/images/my-avatar.png",
-    favicon: "./assets/images/logo.ico",
+    avatar: "./assets/images/profile.png",
+    favicon: "./assets/images/favicon.ico",
     email: "rahulghaskata01@gmail.com",
     phone: "+91 9737661287",
     location: "Katargam, Surat, Gujarat, India - 395004",
-    resume: "",
-    socialLinks: [{
-        name: "LinkedIn",
-        url: "https://linkedin.com/in/rghaskata",
-        icon: "logo-linkedin"
-      },
-      {
-        name: "GitHub",
-        url: "https://github.com/rghaskata",
-        icon: "logo-github"
-      }
+    resume: "./assets/resume.pdf",
+    socialLinks: [
+      { name: "LinkedIn", url: "https://linkedin.com/in/rghaskata", icon: "logo-linkedin" },
+      { name: "GitHub", url: "https://github.com/rghaskata", icon: "logo-github" }
     ]
   },
   about: {
@@ -32,32 +25,33 @@ window.PORTFOLIO_DATA = {
     ]
   },
   skills: [{
-      category: "Backend",
-      items: ["PHP", "Laravel", "RESTful APIs", "MVC Architecture", "API Authentication", "Queues & Background Jobs", "Cron Jobs", "Redis Caching", "CodeIgniter"]
-    },
-    {
-      category: "Frontend",
-      items: ["React.js", "Vue.js", "JavaScript"]
-    },
-    {
-      category: "Databases",
-      items: ["MySQL", "PostgreSQL", "Database Design", "Query Optimization", "Multi-Tenant Database Architecture"]
-    },
-    {
-      category: "E-commerce & Integrations",
-      items: ["Shopify Custom App Development", "Shopify API & Webhooks", "Payment Gateway Integration (Stripe)", "Third-Party API Integration", "Google Maps Integration", "Push Notifications (FCM, OneSignal)"]
-    },
-    {
-      category: "Tools & Support",
-      items: ["Git", "Docker", "Linux", "Nginx", "Supervisor"]
-    },
-    {
-      category: "Leadership & Delivery",
-      items: ["Technical Leadership", "Team Coordination", "Client Communication", "Requirement Analysis", "Project Management"]
-    }
+    category: "Backend",
+    items: ["PHP", "Laravel", "RESTful APIs", "MVC Architecture", "API Authentication", "Queues & Background Jobs", "Cron Jobs", "Redis Caching", "CodeIgniter"]
+  },
+  {
+    category: "Frontend",
+    items: ["React.js", "Vue.js", "JavaScript"]
+  },
+  {
+    category: "Databases",
+    items: ["MySQL", "PostgreSQL", "Database Design", "Query Optimization", "Multi-Tenant Database Architecture"]
+  },
+  {
+    category: "E-commerce & Integrations",
+    items: ["Shopify Custom App Development", "Shopify API & Webhooks", "Payment Gateway Integration (Stripe)", "Third-Party API Integration", "Google Maps Integration", "Push Notifications (FCM, OneSignal)"]
+  },
+  {
+    category: "Tools & Support",
+    items: ["Git", "Docker", "Linux", "Nginx", "Supervisor"]
+  },
+  {
+    category: "Leadership & Delivery",
+    items: ["Technical Leadership", "Team Coordination", "Client Communication", "Requirement Analysis", "Project Management"]
+  }
   ],
   languages: ["Gujarati", "Hindi", "English"],
-  experience: [{
+  experience: [
+    {
       designation: "Full Stack Developer",
       company: "Crawlapps Technologies",
       duration: "December 2023 - Present",
@@ -94,14 +88,16 @@ window.PORTFOLIO_DATA = {
       ]
     }
   ],
-  education: [{
-    degree: "Bachelor of Computer Applications (BCA)",
-    institution: "Vivekanand College for Advanced Computer and Information Science",
-    location: "Surat, Gujarat",
-    duration: "2018 - 2021",
-    result: "SGPA: 8.8/10"
-  }],
-  projects: [{
+  education: [
+    {
+      degree: "Bachelor of Computer Applications (BCA)",
+      institution: "Vivekanand College for Advanced Computer and Information Science",
+      location: "Surat, Gujarat",
+      duration: "2018 - 2021", result: "SGPA: 8.8/10"
+    }
+  ],
+  projects: [
+    {
       title: "Mobile App Builder - Shopify Sales Channel",
       company: "Crawlapps Technologies",
       category: "Shopify",
