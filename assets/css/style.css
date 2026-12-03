@@ -274,7 +274,7 @@ textarea.form-input { min-height: 125px; max-height: 250px; margin-bottom: 15px;
   .contact-item { gap: 9px; }
   .contact-item .icon-box { width: 34px; height: 34px; flex-basis: 34px; font-size: 15px; }
   .contact-info :is(.contact-link, address) { font-size: 10px; }
-  .sidebar-actions { justify-content: space-between; }
+  .sidebar-actions { justify-content: start; }
   .social-list { justify-content: flex-start; }
   .main-content { width: 100%; }
   .navbar { position: fixed; top: auto; right: 0; bottom: 0; left: 0; width: 100%; border: 1px solid var(--border); border-radius: 15px 15px 0 0; background: rgba(32,32,30,.96); }

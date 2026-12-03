@@ -576,8 +576,7 @@ document.addEventListener('DOMContentLoaded', () => {
       button.setAttribute('aria-expanded', String(active));
 
       button.querySelector('span').textContent =
-        active ? 'Hide Contacts' : 'Show Contacts';
-
+        active ? '✕' : '⩸';
     });
 
   }
