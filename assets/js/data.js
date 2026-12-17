@@ -5,7 +5,7 @@
 window.PORTFOLIO_DATA = {
   personal: {
     name: "Rahul Ghaskata",
-    designation: "Full Stack Developer",
+    designation: "Full Stack / Senior Laravel Developer",
     avatar: "./assets/images/profile.png",
     favicon: "./assets/images/favicon.ico",
     email: "rahulghaskata01@gmail.com",
@@ -54,7 +54,7 @@ window.PORTFOLIO_DATA = {
     {
       designation: "Full Stack Developer",
       company: "Crawlapps Technologies",
-      duration: "December 2023 - Present",
+      duration: "December 2023 - November 2026",
       technologies: ["Laravel", "React.js", "Vue.js", "MySQL", "PostgreSQL", "Redis", "Shopify API & Webhooks", "FCM", "OneSignal", "Git", "Docker", "Linux", "Nginx"],
       responsibilities: [
         "Develop and maintain a Shopify app ecosystem on a Laravel multi-tenant architecture in which each store connects through its own dynamic database connection.",
@@ -100,7 +100,7 @@ window.PORTFOLIO_DATA = {
     {
       title: "Mobile App Builder - Shopify Sales Channel",
       company: "Crawlapps Technologies",
-      category: "Shopify",
+      category: "Shopify Sales Channel  |  Mobile App",
       // image: "./assets/images/project-1.jpg",
       technologies: ["Laravel", "React.js", "MySQL", "REST APIs"],
       description: "Architected and developed a multi-tenant Shopify application using Laravel, with centralized and store-specific MySQL databases, along with automated store onboarding covering database provisioning and product and collection synchronization. Developed user activity tracking and dynamic customer segmentation to enable behavior-based marketing, targeted notifications, and custom notification segments. Built interactive analytics dashboards with date-range comparisons, automated notifications, and dynamic product discount and inventory visibility features."
@@ -108,7 +108,7 @@ window.PORTFOLIO_DATA = {
     {
       title: "Property Selling & Management System",
       company: "Crawlapps Technologies",
-      category: "Web Application",
+      category: "Web Application  |  Mobile App",
       // image: "./assets/images/project-2.png",
       technologies: ["Laravel", "Vue.js", "MySQL", "REST APIs"],
       description: "Enhanced an existing Laravel-based property management platform by implementing new features, fixing issues, and adapting workflows to client requirements. Implemented property deep links and location-based filtering using latitude, longitude, and configurable distance parameters. Optimized database queries and structures for property lead management and improved admin panel functionality with detailed property views."
@@ -116,7 +116,7 @@ window.PORTFOLIO_DATA = {
     {
       title: "SaaS eCommerce Platform",
       company: "Crawlapps Technologies",
-      category: "SaaS",
+      category: "SaaS  |  Mobile App",
       // image: "./assets/images/project-3.jpg",
       technologies: ["CodeIgniter", "PHP", "MySQL", "Stripe"],
       description: "Took ownership of an incomplete CodeIgniter application, resolving architectural issues, missing features, and backend inconsistencies to make it production-ready. Improved database structure with proper indexing and foreign key relationships, while fixing API, validation, and error-handling issues. Implemented Stripe subscription and payment workflows with configurable platform commissions and a deferred settlement strategy to minimize unnecessary transaction and refund charges. Completed order processing workflows, tested core functionalities, and delivered the application as a working solution."
@@ -132,7 +132,7 @@ window.PORTFOLIO_DATA = {
     {
       title: "Medicine Ordering System",
       company: "Vraj Technosys",
-      category: "Web Application",
+      category: "Web Application  |  Mobile App",
       // image: "./assets/images/project-5.png",
       technologies: ["Laravel", "JavaScript", "Vue.js", "MySQL", "REST APIs"],
       description: "Web-based medicine ordering and management application with a companion Flutter mobile app. Responsible for backend development and REST API integration."
@@ -140,7 +140,7 @@ window.PORTFOLIO_DATA = {
     {
       title: "Sports Venue Booking System",
       company: "Vraj Technosys",
-      category: "Booking System",
+      category: "Booking System  |  Mobile App",
       // image: "./assets/images/project-6.png",
       technologies: ["Laravel", "JavaScript", "MySQL", "REST APIs"],
       description: "Developed a booking system with ground and venue reservations, booking management, and streamlined application workflows."
@@ -148,7 +148,7 @@ window.PORTFOLIO_DATA = {
     {
       title: "Grocery & Food Ordering Platform - SaaS",
       company: "Gravity Infotech",
-      category: "SaaS",
+      category: "SaaS  |  Mobile App",
       // image: "./assets/images/project-7.png",
       technologies: ["Laravel", "MySQL", "Google Maps", "Payment Gateways"],
       description: "Developed a single and multi-owner food and grocery ordering platform with Google Maps live tracking, custom wallet management, multiple payment gateways, and order processing, plus an analytics dashboard for revenue, profit, sales, vendor performance, customer insights, and financial reporting."
@@ -156,7 +156,7 @@ window.PORTFOLIO_DATA = {
     {
       title: "Handyman / Service Booking Platform - SaaS",
       company: "Gravity Infotech",
-      category: "SaaS",
+      category: "SaaS  |  Mobile App",
       // image: "./assets/images/project-8.jpg",
       technologies: ["Laravel", "JavaScript", "MySQL"],
       description: "Developed a service booking platform with configurable working hours, time-slot scheduling, service management, subscription handling, role-based permissions, and an interactive dashboard for revenue and booking analytics."

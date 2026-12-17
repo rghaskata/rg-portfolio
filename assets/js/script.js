@@ -105,35 +105,29 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     ];
 
-    const contactHTML = contacts.map(contact => `
-      <li class="contact-item">
+    function mapContacts (list){
+        return list.map(contact => `
+          <li class="contact-item">
+            <div class="icon-box">
+              <ion-icon name="${contact.icon}"></ion-icon>
+            </div>
+            <div class="contact-info">
+              <p class="contact-title"> ${escapeHTML(contact.title)} </p>
+              ${contact.href
+                ? `<a class="contact-link"
+                    href="${escapeHTML(contact.href)}">
+                    ${escapeHTML(contact.value)}
+                  </a>`
+                : `<address>${escapeHTML(contact.value)}</address>`
+              }
+            </div>
+          </li>
+        `).join('');
+    }
 
-        <div class="icon-box">
-          <ion-icon name="${contact.icon}"></ion-icon>
-        </div>
+    $('#sidebar-contacts').innerHTML = mapContacts(contacts);
 
-        <div class="contact-info">
-
-          <p class="contact-title">
-            ${escapeHTML(contact.title)}
-          </p>
-
-          ${contact.href
-        ? `<a class="contact-link"
-                   href="${escapeHTML(contact.href)}">
-                   ${escapeHTML(contact.value)}
-                 </a>`
-        : `<address>${escapeHTML(contact.value)}</address>`
-      }
-
-        </div>
-
-      </li>
-    `).join('');
-
-    $('#sidebar-contacts').innerHTML = contactHTML;
-
-    $('#contact-page-list').innerHTML = contactHTML;
+    $('#contact-page-list').innerHTML = mapContacts(contacts.slice(0,-1));
 
     $('#social-links').innerHTML =
       personal.socialLinks.map(social => {
@@ -586,14 +580,14 @@ document.addEventListener('DOMContentLoaded', () => {
     #CONTACT MAP
   \*-----------------------------------*/
 
-  function renderMap() {
+  // function renderMap() {
 
-    const query = DATA.contact.mapQuery;
+  //   const query = DATA.contact.mapQuery;
 
-    $('#contact-map').src =
-      `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=14&output=embed`;
+  //   $('#contact-map').src =
+  //     `https://maps.google.com/maps?q=${encodeURIComponent(query)}&z=14&output=embed`;
 
-  }
+  // }
 
 
   /*-----------------------------------*\
@@ -656,7 +650,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     renderProjects();
 
-    renderMap();
+    // renderMap();
 
     initNavigation();
 
